@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both articles as applicable and the software itself."
+title: "MixedLayerModel.jl"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/claresinger/MixedLayerModel.jl"
+authors:
+  - family-names: "Singer"
+    given-names: "Clare"
+preferred-citation:
+  type: article
+  title: "A conceptual model for the stratocumulus-cumulus transition"
+  authors:
+    - family-names: "Singer"
+      given-names: "Clare"
+    - family-names: "Schneider"
+      given-names: "Tapio"
+  journal: "Journal of Advances in Modeling Earth Systems"
+  year: 2026
+  doi: "10.1029/2025MS005467"
+references:
+  - type: article
+    title: "A conceptual model of CO2-driven stratocumulus cloud breakup"
+    authors:
+      - family-names: "Singer"
+        given-names: "Clare"
+      - family-names: "Schneider"
+        given-names: "Tapio"
+    journal: "Journal of Advances in Modeling Earth Systems"
+    year: 2026
+    doi: "10.1029/2025MS005468"

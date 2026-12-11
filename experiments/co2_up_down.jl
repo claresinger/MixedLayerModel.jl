@@ -74,3 +74,19 @@ co2u = "[200, 300, 400, 600, 800, 1000, 1200, 1300, 1400, 1600]";
 co2d = "[1600, 1400, 1300, 1200, 1000, 800, 600, 400, 300, 200]";
 ARGS = [exp_path, co2u, co2d];
 include("plot_hysteresis.jl")
+# include("plot_hysteresis_thesis.jl")
+# include("plot_hysteresis_lwp.jl")
+# include("plot_hysteresis_zi_zb.jl")
+
+# using MixedLayerModel: g, Cp
+# for (i, co2i) in enumerate([200,400,600,800])
+#     file = "experiments/output/"*exp_path*"co2_upstep_"*string(co2i)*".jld2"
+#     dat = load(file);
+#     uf = dat["uf"];
+#     par = dat["p"];
+#     zi, sM, qM, SST, CF = uf;
+#     sft = sjump(uf, par, 0, par.fttype) + sM;
+#     Tft = (sft - g*zi)/Cp;
+#     qft = par.RHft * q_sat(zi, Tft) * 1e3; # g/kg
+#     println(co2i, "\t", qft)
+# end

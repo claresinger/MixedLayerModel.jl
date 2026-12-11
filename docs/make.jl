@@ -21,7 +21,7 @@ makedocs(
     sitename="MixedLayerModel.jl",
     format = format,
     clean = true,
-    strict = false,
+    warnonly = true,
     modules = [MixedLayerModel],
     pages = pages,
 )

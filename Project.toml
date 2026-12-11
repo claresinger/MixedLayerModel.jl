@@ -1,7 +1,7 @@
 name = "MixedLayerModel"
 uuid = "45e51734-b38e-40e9-bdad-5745a9e5fe6d"
-authors = ["claresinger <clareees@gmail.com>"]
-version = "0.1.0"
+authors = ["Clare Singer"]
+version = "1.0.0"
 
 [deps]
 Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"

@@ -6,6 +6,7 @@ Papers using this code:
 - Singer and Schneider (2026b). A conceptual model of CO2-driven stratocumulus cloud breakup. _Journal of Advances in Modeling Earth Systems_. [https://doi.org/10.1029/2025MS005468](https://doi.org/10.1029/2025MS005468)
 - Liu-Schiaffini et al. (2026). Tipping point forecasting in nonstationary dynamics on function spaces. _Proceedings of the National Academy of Sciences_ [https://doi.org/10.1073/pnas.2600331123](https://doi.org/10.1073/pnas.2600331123)
 
+| | |
 |---------------------:|:----------------------------------------------|
 | **Documentation**    | [![dev][docs-dev-img]][docs-dev-url]          |
 | **GHA CI**           | [![gha ci][gha-ci-img]][gha-ci-url]           |

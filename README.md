@@ -12,6 +12,7 @@ Papers using this code:
 | **GHA CI**           | [![gha ci][gha-ci-img]][gha-ci-url]           |
 | **Docs Build**       | [![docs build][docs-bld-img]][docs-bld-url]   |
 | **Code Coverage**    | [![codecov][codecov-img]][codecov-url]        |
+| **DOI**              | [![DOI](https://zenodo.org/badge/github/296752890.svg)](https://doi.org/10.5281/zenodo.25105302) |
 
 [docs-bld-img]: https://github.com/claresinger/MixedLayerModel.jl/workflows/Documentation/badge.svg
 [docs-bld-url]: https://github.com/claresinger/MixedLayerModel.jl/actions?query=workflow%3ADocumentation

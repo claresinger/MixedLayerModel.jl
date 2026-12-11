@@ -3,7 +3,7 @@ using Plots
 using NCDatasets
 include("mlm_solve_funcs.jl")
 
-exp_path = "experiments/figures/20230207_critical_co2/";
+exp_path = "experiments/figures/20260812_critical_co2_ECS_bT/";
 mkpath(exp_path)
 
 function co2_loop(par; co2try=400:200:3000)
@@ -42,47 +42,40 @@ par.rtype = varRad();
 par.Cd = 7.9e-4;
 par.α_vent = 1.69e-3;
 par.SW_b = 140;
+par.ECS = 1.5;
 
-N = 11
-x_list = zeros(3,N)
-co2c_list = zeros(3,N)
+N = 7
+x_list = zeros(1,N)
+co2c_list = zeros(1,N)
 
 # create output netcdf file
 isfile(exp_path*"critical_co2.nc") ? rm(exp_path*"critical_co2.nc") : "no file"
 ds = Dataset(exp_path*"critical_co2.nc","c")
-defDim(ds,"var",3)
+defDim(ds,"var",1)
 defDim(ds,"x",N)
-defVar(ds,"var",["α_vent","Cd","SW_b"],("var",))
+defVar(ds,"var",["ECS"],("var",))
 
-# Cd
-x_list[2,:] = range(0.95,1.05,N) .* 7.9e-4
-for (i,x) in enumerate(x_list[2,:])
-    par.Cd = x
-    co2c_list[2,i] = co2_loop(par, co2try=500:50:2000)
-end
-par.Cd = 7.9e-4
-
-# α_vent
-x_list[1,:] = range(0.85,1.15,N) .* 1.69e-3
+# ECS
+x_list[1,:] = range(2/3,4/3,N) .* 1.5
 for (i,x) in enumerate(x_list[1,:])
-    par.α_vent = x
+    print(i,"\t",x,"\t")
+    par.ECS = x
     co2c_list[1,i] = co2_loop(par, co2try=500:50:2000)
+    println(co2c_list[1,i])
 end
-par.α_vent = 1.69e-3
-
-# SWb
-x_list[3,:] = range(0.75,1.25,N) .* 140
-for (i,x) in enumerate(x_list[3,:])
-    par.SW_b = x
-    co2c_list[3,i] = co2_loop(par, co2try=500:50:2000)
-end
-par.SW_b = 140
+par.ECS = 1.5
 
 defVar(ds,"Xval",x_list,("var","x"))
 defVar(ds,"critCO2",co2c_list,("var","x"))
 print(ds)
 close(ds)
 
+
+##
+# plot
+##
+
+exp_path = "experiments/figures/20260812_critical_co2_ECS_bT/";
 ds = Dataset(exp_path*"critical_co2.nc","r")
 # println(ds)
 x_list = ds["Xval"]
@@ -94,29 +87,16 @@ N = length(co2c_list[1,:])
 # plot
 default = Int(ceil(N/2))
 ms = 6
-pCd = plot(x_list[2,:]*1e4, co2c_list[2,:], 
+pECS = plot(x_list[1,:], co2c_list[1,:], 
     marker=:circle, markersize=ms, color=:black, markerstrokewidth=0, label=false, 
-    xlabel="\$V\$ [mm s⁻¹]", ylabel="Critical CO₂ [ppmv]", ylims=[500,2000],
+    xlabel="ECS = b_T [K]", ylabel="Critical CO₂ [ppmv]", ylims=[500,2000],
     title="a)", titleloc=:left, titlefont = font(10))
-plot!([x_list[2,default]*1e4], [co2c_list[2,default]], 
+plot!([x_list[1,default]], [co2c_list[1,default]], 
     marker=:circle, markersize=ms, color=:red3, markerstrokewidth=0, label=false)
 
-pα = plot(x_list[1,:]*1e3, co2c_list[1,:], 
-    marker=:circle, markersize=ms, color=:black, markerstrokewidth=0, label=false,
-    xlabel="\$\\alpha_{\\mathrm{vent}}\$ [mm s⁻¹]", ylims=[500,2000], ytick=([500,1000,1500,2000],[]),
-    title="b)", titleloc=:left, titlefont = font(10))
-plot!([x_list[1,default]*1e3], [co2c_list[1,default]], 
-    marker=:circle, markersize=ms, color=:red3, markerstrokewidth=0, label=false)
-
-pSWb = plot(x_list[3,:], co2c_list[3,:], 
-    marker=:circle, markersize=ms, color=:black, markerstrokewidth=0, label=false,
-    xlabel="\$b_{\\mathrm{SW}}\$ [W m⁻²]", ylims=[500,2000], ytick=([500,1000,1500,2000],[]),
-    title="c)", titleloc=:left, titlefont = font(10))
-plot!([x_list[3,default]], [co2c_list[3,default]], 
-    marker=:circle, markersize=ms, color=:red3, markerstrokewidth=0, label=false)
-
-plot(pCd, pα, pSWb, layout=(1,3), size=(900,300), dpi=300, 
+plot(pECS, layout=(1,1), size=(300,300), dpi=300, 
     left_margin=5Plots.mm, bottom_margin=5Plots.mm)
-savefig(exp_path*"co2_crit_params.png")
+# savefig(exp_path*"co2_crit_params.png")
+savefig(exp_path*"co2_crit_params.pdf")
 
 close(ds)
